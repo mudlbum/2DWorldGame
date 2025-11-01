@@ -1,0 +1,188 @@
+/* Use Inter as the base font, and 'Press Start 2P' for game-specific text */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1a1a1a; /* Dark background */
+    color: #e0e0e0;
+    overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+.game-font {
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Canvas styling */
+#gameCanvas {
+    background-color: #000; /* Black background for tile rendering */
+    border: 2px solid #555;
+    border-radius: 8px;
+    width: 100%;
+    height: 480px; /* Fixed height for the game area */
+    display: block;
+    image-rendering: pixelated; /* Keep pixel art sharp */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* Message log scroll */
+#messageLog {
+    height: 150px;
+    background-color: #111;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    overflow-y: scroll;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+#messageLog p {
+    margin-bottom: 4px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 4px;
+}
+
+#messageLog p:last-child {
+    border-bottom: none;
+}
+
+/* Modal styling */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.modal-content {
+    background-color: #2a2a2a;
+    border: 2px solid #555;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 300px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom button style (replaces Tailwind @apply) */
+.btn {
+    font-family: 'Press Start 2P', cursive;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-color: #1f2937; /* gray-800 */
+}
+
+.btn-primary {
+    background-color: #2563eb; /* blue-600 */
+    color: #ffffff; /* white */
+}
+.btn-primary:hover {
+    background-color: #3b82f6; /* blue-500 */
+}
+.btn-primary:focus {
+    --tw-ring-color: #93c5fd; /* blue-400 */
+}
+
+.btn-danger {
+    background-color: #dc2626; /* red-600 */
+    color: #ffffff; /* white */
+}
+.btn-danger:hover {
+    background-color: #ef4444; /* red-500 */
+}
+.btn-danger:focus {
+    --tw-ring-color: #fca5a5; /* red-400 */
+}
+
+.btn-success {
+    background-color: #16a34a; /* green-600 */
+    color: #ffffff; /* white */
+}
+.btn-success:hover {
+    background-color: #22c55e; /* green-500 */
+}
+.btn-success:focus {
+    --tw-ring-color: #86efac; /* green-400 */
+}
+
+.btn-secondary {
+    background-color: #4b5563; /* gray-600 */
+    color: #ffffff; /* white */
+}
+.btn-secondary:hover {
+    background-color: #6b7280; /* gray-500 */
+}
+.btn-secondary:focus {
+    --tw-ring-color: #9ca3af; /* gray-400 */
+}
+
+.btn-warning {
+    background-color: #f59e0b; /* amber-500 */
+    color: #111; /* white */
+}
+.btn-warning:hover {
+    background-color: #fbbf24; /* amber-400 */
+}
+.btn-warning:focus {
+    --tw-ring-color: #fcd34d; /* amber-300 */
+}
+
+
+/* Stats bar */
+.stat-bar {
+    width: 100%;
+    background-color: #374151; /* gray-700 */
+    border-radius: 9999px;
+    height: 1rem;
+    border: 1px solid #000;
+    overflow: hidden;
+}
+
+.stat-bar-inner {
+    height: 100%;
+    border-radius: 9999px;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Quest Box */
+#questBox {
+    background-color: #1f2937; /* gray-800 */
+    border: 1px solid #4b5563; /* gray-600 */
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Helper for hidden class */
+.hidden {
+    display: none;
+}
+

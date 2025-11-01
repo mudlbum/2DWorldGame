@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Dungeon Fighter</title>
+    
+    <!-- Load Tailwind CSS (for utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="gameContainer" class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Left Panel: Player Stats & Quest -->
+        <div class="md:col-span-1 bg-gray-800 p-4 rounded-lg shadow-lg border border-gray-700 space-y-6">
+            <!-- Stats -->
+            <div>
+                <h2 class="game-font text-xl mb-4 text-center text-yellow-400">HERO STATS</h2>
+                <div class="space-y-4">
+                    <!-- HP -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="font-bold text-red-400">HP</span>
+                            <span id="playerHP">50 / 50</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div id="playerHPBar" class="stat-bar-inner bg-red-600" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- MP (Future Use) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="font-bold text-blue-400">MP</span>
+                            <span id="playerMP">10 / 10</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div id="playerMPBar" class="stat-bar-inner bg-blue-600" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- XP -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1 text-sm">
+                            <span class="font-bold text-green-400">XP</span>
+                            <span id="playerXP">0 / 100</span>
+                        </div>
+                        <div class="stat-bar">
+                            <div id="playerXPBar" class="stat-bar-inner bg-green-600" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Text Stats -->
+                    <div class="text-center pt-2 space-y-2">
+                        <p class="text-lg"><span class="game-font text-gray-400">LEVEL:</span> <span id="playerLevel" class="game-font text-white">1</span></p>
+                        <p class="text-lg"><span class="game-font text-gray-400">GOLD:</span> <span id="playerGold" class="game-font text-yellow-400">0</span></p>
+                        <p class="text-lg"><span class="game-font text-gray-400">POTIONS:</span> <span id="playerPotions" class="game-font text-red-400">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quest -->
+            <div id="questBox">
+                <h2 class="game-font text-lg mb-3 text-center text-purple-300">QUEST</h2>
+                <div id="questInfo" class="hidden">
+                    <p id="questTitle" class="text-base text-gray-200 font-bold mb-1">Kill Slimes</p>
+                    <p id="questProgress" class="text-sm text-gray-400">0 / 5</p>
+                </div>
+                <p id="noQuest" class="text-sm text-gray-500 text-center">No active quest. Visit the shopkeeper in town.</p>
+            </div>
+
+        </div>
+
+        <!-- Middle Panel: Game Screen -->
+        <div class="md:col-span-2 bg-gray-800 p-4 rounded-lg shadow-lg border border-gray-700 relative">
+            
+            <div id="gameScreen">
+                <h1 id="locationTitle" class="game-font text-3xl text-center mb-4 text-gray-200">CITY</h1>
+                <canvas id="gameCanvas" width="600" height="480">
+                    Your browser does not support the canvas element.
+                </canvas>
+                 <p class="text-center mt-4 text-gray-400 text-sm">Arrow Keys: Move | Spacebar: Attack | P: Use Potion</p>
+            </div>
+            
+            <!-- Minimap will be drawn on the main canvas -->
+
+        </div>
+
+        <!-- Bottom Panel: Message Log -->
+        <div class="md:col-span-3">
+             <h3 class="game-font text-lg mb-2 text-gray-400">EVENT LOG</h3>
+            <div id="messageLog">
+                <p class="text-gray-300">Welcome to Dungeon Fighter! Loading game...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal-backdrop hidden">
+        <div class="modal-content text-center">
+            <h2 class="game-font text-2xl mb-4 text-red-400">YOU HAVE DIED</h2>
+            <p class="text-gray-300 mb-6">You lose half your gold and awaken in the city.</p>
+            <button id="respawnBtn" class="btn btn-primary w-full">RETURN TO CITY</button>
+        </div>
+    </div>
+    
+    <!-- Shop Modal -->
+    <div id="shopModal" class="modal-backdrop hidden">
+        <div class="modal-content text-center">
+            <h2 class="game-font text-2xl mb-4 text-green-400">SHOP</h2>
+            <p id="shopMessage" class="text-gray-300 mb-6">"Welcome, adventurer! How can I help?"</p>
+            <div class="flex flex-col items-center space-y-4">
+                <button id="questBtn" class="btn btn-warning w-64 hidden">TALK (QUEST)</button>
+                <button id="buyHealBtn" class="btn btn-success w-64">HEAL (10 GOLD)</button>
+                <button id="buyPotionBtn" class"btn btn-danger w-64">BUY POTION (25 GOLD)</button>
+                <button id="buySwordBtn" class="btn btn-primary w-64">UPGRADE SWORD (50 GOLD)</button>
+                <button id="closeShopBtn" class="btn btn-secondary w-64 mt-4">LEAVE SHOP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { Game } from './game.js';
+
+        // --- FIREBASE SETUP ---
+        // These global variables are provided by the environment.
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        
+        // Use the new Firebase config provided by the user
+        const firebaseConfig = {
+          apiKey: "AIzaSyAXRgnGUDAiA0l73KzvAkADovu2Vrf_rMI",
+          authDomain: "dworldgame-a5e8d.firebaseapp.com",
+          projectId: "dworldgame-a5e8d",
+          storageBucket: "dworldgame-a5e8d.firebasestorage.app",
+          messagingSenderId: "1076728656889",
+          appId: "1:1076728656889:web:e31f2d2773376fa2900328",
+          measurementId: "G-TJCFFX07J4"
+        };
+        
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, auth, db;
+
+        async function initFirebaseAndGame() {
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                setLogLevel('debug');
+
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                const userId = auth.currentUser ? auth.currentUser.uid : crypto.randomUUID();
+
+                // Start the game
+                const game = new Game(appId, db, userId);
+                await game.init(); // Make init async to wait for assets
+
+            } catch (error) {
+                console.error("Firebase Init Error:", error);
+                document.getElementById('messageLog').innerHTML = '<p class="text-red-400">Error: Could not connect to game server.</p>';
+            }
+        }
+
+        // Start everything on window load
+        window.onload = initFirebaseAndGame;
+
+    </script>
+</body>
+</html>
+
+
